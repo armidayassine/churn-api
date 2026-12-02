@@ -31,7 +31,7 @@ jobs:
         run: |
           python src/donnees.py
           python -m src.entrainer
-            - name: Porte de qualité du modèle
+      - name: Porte de qualité du modèle
         run: python src/porte_qualite.py
       - name: Tests automatisés
         run: pytest -q --junitxml=rapport-tests.xml
@@ -75,7 +75,7 @@ jobs:
           build-args: VERSION_APP=${{ github.ref_name }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-            - name: Test de fumée
+      - name: Test de fumée
         run: |
           docker run -d --name fumee -p 8000:8000 churn-api:test
           for i in $(seq 1 20); do curl -fs localhost:8000/sante && break; sleep 1; done
