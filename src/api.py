@@ -17,7 +17,7 @@ with open(f"{DOSSIER}/metriques.json", encoding="utf-8") as f:
     INFOS = json.load(f)
 VERSION = os.getenv("VERSION_APP", "dev")
 
-app = FastAPI(title="Prédiction du churn", version=VERSION)
+app = FastAPI(title="Prédiction du churn v2", version=VERSION)
 REQUETES = Counter("churn_requetes_total", "Requêtes de prédiction", ["resultat"])
 LATENCE = Histogram("churn_latence_secondes", "Latence de prédiction",
                     buckets=(0.005, 0.01, 0.025, 0.05, 0.1, 0.25, 0.5, 1))
